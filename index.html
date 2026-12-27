@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Frases en nahua de Zaragoza</title>
+<meta name="claude:search" content="Página para que hablantes de nahua traduzcan frases del español, una a la vez, y revisen las de otros hablantes. Letras grandes, pensada para el teléfono, en colores vino, crema y dorado.">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root { color-scheme: light; --vino: #7d1b21; --tinta: #2A1710; --oro: #F5CF6B; --papel: #FBF3E1; --verde: #14663a; }
+* { box-sizing: border-box; min-width: 0; margin: 0; }
+[hidden] { display: none !important; }
+body { min-height: 100vh; background: var(--papel); color: var(--tinta); font: 19px/1.5 Lato, system-ui, sans-serif; }
+header { background: var(--vino); color: #fff; }
+header > div, main, #prueba p { width: min(100% - 32px, 640px); margin-inline: auto; }
+header > div { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 60px; }
+header b { font: 600 1.15rem Cinzel, serif; }
+header b span { color: var(--oro); }
+button, .boton { font: 700 1.1rem/1.25 Lato, system-ui, sans-serif; color: inherit; cursor: pointer; border: 0; background: none; }
+#volver { min-height: 48px; padding: 0 8px; text-decoration: underline; text-underline-offset: 4px; color: #fff; }
+:focus-visible { outline: 3px solid #E8702A; outline-offset: 2px; }
+#prueba { background: var(--oro); }
+#prueba p { padding: 10px 0; font-size: 1rem; }
+main { padding: 26px 0 60px; }
+h1 { font-size: clamp(1.7rem, 7vw, 2.3rem); line-height: 1.15; font-weight: 900; text-wrap: balance; }
+h2 { font-size: 1.3rem; line-height: 1.25; margin-top: 28px; }
+main p { margin-top: 12px; }
+label { display: block; margin-top: 24px; font-weight: 700; }
+input[type=text], textarea { display: block; width: 100%; margin-top: 8px; padding: 14px 16px; border: 3px solid var(--tinta); border-radius: 14px; background: #fff; color: var(--tinta); font: 700 1.35rem/1.35 Lato, system-ui, sans-serif; }
+textarea { min-height: 108px; resize: vertical; }
+.fuerte, .suave { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 62px; margin-top: 14px; padding: 12px 18px; border-radius: 14px; text-align: center; }
+.fuerte { background: var(--verde); color: #fff; font-size: 1.25rem; }
+.suave { border: 2px solid var(--tinta); background: #fff; }
+.fuerte:hover, .suave:hover { filter: brightness(.94); }
+button:disabled { opacity: .55; cursor: default; }
+.enlace { min-height: 48px; padding: 0; text-decoration: underline; text-underline-offset: 4px; color: var(--vino); text-align: left; }
+.frase { margin-top: 6px; padding: 24px 20px; border-radius: 18px; background: var(--vino); color: #fff; }
+.frase strong { display: block; font-size: clamp(1.6rem, 7.4vw, 2.3rem); font-weight: 900; line-height: 1.2; text-wrap: balance; overflow-wrap: break-word; }
+.frase span { display: block; margin-top: 8px; color: var(--oro); font-size: 1.1rem; }
+.dicho { margin-top: 12px; padding: 20px; border-radius: 18px; background: var(--oro); }
+.dicho strong { display: block; font-size: clamp(1.5rem, 7vw, 2.1rem); font-weight: 900; line-height: 1.25; overflow-wrap: anywhere; }
+.ayuda { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin-top: 10px; }
+.salt { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 18px; border-radius: 12px; background: var(--oro); }
+.salt b { font-size: 2rem; line-height: 1; height: 24px; }
+details { margin-top: 10px; }
+summary { min-height: 48px; display: inline-flex; align-items: center; font-weight: 700; color: var(--vino); cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
+details ul { padding-left: 22px; }
+details li { margin-top: 6px; }
+#estado { min-height: 30px; margin-top: 14px; font-weight: 700; }
+#estado.mal { padding: 12px 16px; border-radius: 12px; background: #fff; border: 2px solid var(--vino); color: var(--vino); }
+.error { margin-top: 12px; font-weight: 700; color: var(--vino); }
+.cuentas { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; }
+.cuentas div { padding: 14px 16px; border-radius: 14px; background: var(--oro); line-height: 1.25; }
+.cuentas b { display: block; font-size: 2.2rem; font-weight: 900; line-height: 1.1; }
+.opcion { display: flex; gap: 14px; align-items: flex-start; padding: 14px; margin-top: 12px; border: 2px solid var(--tinta); border-radius: 14px; background: #fff; font-weight: 700; }
+.opcion input { flex: none; width: 28px; height: 28px; margin: 0; accent-color: var(--verde); }
+.lista { padding: 0; margin-top: 16px; list-style: none; }
+.lista li { padding: 16px 0; border-bottom: 1px solid rgba(42, 23, 16, .35); }
+.lista b { display: block; font-size: 1.25rem; line-height: 1.3; overflow-wrap: anywhere; }
+.lista .otra { margin-top: 8px; padding: 10px 14px; border-radius: 10px; background: var(--oro); }
+</style>
+</head>
+<body>
+<script>
+/* ===== LA CONEXIÓN =====
+   Pegue entre las comillas la dirección que le dio Google (termina en /exec).
+   Mientras esté vacía, la página funciona de práctica y no guarda nada. */
+const DIRECCION = 'https://script.google.com/macros/s/AKfycbykKzCTMC5UVOQQzIc7KP7WXgDyVH4SO_9YuvtdCWpKnGMGBnVCVmja7iuK2nae4G5K7w/exec';
+</script>
+
+<header><div><b>Tunatí <span>Zaragoza</span></b><button id="volver" type="button" hidden>Volver al inicio</button></div></header>
+<div id="prueba" hidden><p><b>Página de práctica.</b> Todavía no está conectada a la hoja: nada de lo que escriba se guarda.</p></div>
+<main id="todo" tabindex="-1"></main>
+
+<script>
+{
+const $ = (s, d = document) => d.querySelector(s), main = $('#todo');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const mem = {   // el teléfono puede no dejar guardar; entonces todo sigue en esta visita
+  v: {},
+  lee(k) { try { const x = localStorage.getItem('frases-' + k); if (x !== null) return JSON.parse(x); } catch (e) {} return this.v[k] ?? null; },
+  pon(k, x) { this.v[k] = x; try { x === null ? localStorage.removeItem('frases-' + k) : localStorage.setItem('frases-' + k, JSON.stringify(x)); } catch (e) {} if (x === null) delete this.v[k]; },
+};
+const llano = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+const ES_CLAVE = /^#?[a-z]+-\d{3}-\d{3}$/i;
+
+let clave = '', datos = null, cola = [], mandando = false, fallo = '', actual = null, editando = null, reintento;
+const guardaCola = () => mem.pon('cola-' + llano(clave), cola.length ? cola : null);
+
+/* ---------- Mandar y recibir ---------- */
+async function pedir(cuerpo) {
+  if (!DIRECCION) return practica(cuerpo);
+  const corta = new AbortController(), reloj = setTimeout(() => corta.abort(), 45000);
+  try {
+    // Sin encabezados propios: así Google acepta el envío desde otra página
+    const r = await fetch(DIRECCION, { method: 'POST', body: JSON.stringify(cuerpo), credentials: 'omit', signal: corta.signal });
+    return await r.json();
+  } finally { clearTimeout(reloj); }
+}
+async function sincronizar(lista) {
+  if (mandando) { sincronizar.otra = true; sincronizar.lista ||= lista; return; }
+  mandando = true; clearTimeout(reintento); pintaEstado();
+  const van = cola.slice(0, 100);
+  let r = null;
+  try { r = await pedir({ clave, acciones: van, lista: !!lista }); } catch (e) {}
+  mandando = false;
+  if (r && r.ok) {
+    cola.splice(0, van.length); guardaCola(); fallo = '';
+    const antes = datos && datos.lista;
+    datos = r; datos.lista ||= antes;
+    // Lo que se escribió mientras tanto todavía no lo sabe la hoja
+    cola.forEach(a => quita(a));
+  } else if (r && r.error === 'clave') {
+    fallo = ''; mem.pon('clave', null); datos = null; entrar('Esa clave no funciona. Revísela o pregunte a quien se la dio.'); return;
+  } else {
+    fallo = r ? 'La hoja está ocupada.' : 'No hay señal.';
+    reintento = setTimeout(() => sincronizar(lista), 15000);
+  }
+  if (sincronizar.otra && !fallo) { const l = sincronizar.lista; sincronizar.otra = false; sincronizar.lista = null; sincronizar(l); }
+  llego();
+}
+function quita(a) {
+  if (!datos || !datos.traducir) return;
+  if (a.t === 'rev') datos.revisar = datos.revisar.filter(x => x[0] !== a.cod);
+  else { datos.traducir = datos.traducir.filter(x => x[0] !== a.n); if (a.t === 'trad') datos.dejadas = datos.dejadas.filter(x => x[0] !== a.n); }
+}
+function anota(a) { cola.push(a); guardaCola(); quita(a); sincronizar(); }
+addEventListener('online', () => { if (clave && (cola.length || fallo)) sincronizar(); });
+
+function pintaEstado() {
+  const e = $('#estado'); if (!e) return;
+  const n = cola.length;
+  e.className = fallo ? 'mal' : '';
+  e.textContent = fallo ? `${fallo} ${n ? `${n === 1 ? 'Una respuesta espera' : n + ' respuestas esperan'} en este teléfono y se ${n === 1 ? 'mandará sola' : 'mandarán solas'}. Puede seguir.` : 'Se vuelve a intentar solo.'}`
+    : n ? 'Guardando…' : pintaEstado.hubo ? (DIRECCION ? 'Guardado.' : 'Guardado (de práctica).') : '';
+}
+// Al llegar datos no se toca lo que la persona está escribiendo
+function llego() {
+  const v = vista();
+  if (!datos) return pintaEstado();
+  if (!datos.permiso) return permiso();
+  if (v === 'traducir' || v === 'revisar') { if (!actual) return dibujar(); pintaEstado(); return; }
+  if (v === 'corregir') return pintaEstado();
+  dibujar();
+}
+
+/* ---------- Pantallas ---------- */
+const VISTAS = { inicio, traducir, revisar, mias, dejadas, corregir };
+const vista = () => VISTAS[location.hash.slice(1)] ? location.hash.slice(1) : 'inicio';
+const ir = v => { if (vista() === v) dibujar(true); else location.hash = v; };
+addEventListener('hashchange', () => { if (ES_CLAVE.test(location.hash)) return arrancar(); actual = null; dibujar(true); });
+$('#volver').onclick = () => ir('inicio');
+function dibujar(sube) {
+  if (!clave) return entrar();
+  if (!datos) { pon('<h1>Un momento…</h1><p>Buscando sus frases.</p><p id="estado" role="status"></p>'); return pintaEstado(); }
+  if (!datos.permiso) return permiso();
+  VISTAS[vista()]();
+  $('#volver').hidden = vista() === 'inicio';
+  if (sube) { scrollTo(0, 0); main.focus({ preventScroll: true }); }
+}
+function pon(h) { main.innerHTML = h; $('#volver').hidden = true; }
+
+function entrar(error = '') {
+  clave = '';
+  pon(`<h1>Ayúdenos a guardar el nahua de Zaragoza</h1>
+    <p>Usted lee una frase en español y la escribe en nahua, como la dice en su casa. Una por una, a su paso.</p>
+    <form><label for="clave">Escriba la clave que le dieron</label>
+    <input id="clave" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" ${DIRECCION ? 'placeholder="MAIZ-123-456"' : 'value="SOL-000-000"'}>
+    ${error ? `<p class="error" role="alert">${esc(error)}</p>` : ''}
+    <button class="fuerte">Entrar</button></form>`);
+  $('form').onsubmit = e => { e.preventDefault(); const c = $('#clave').value.trim(); if (!llano(c)) return $('#clave').focus(); abrir(c); };
+}
+function abrir(c) {
+  clave = c; datos = null; actual = null; fallo = ''; pintaEstado.hubo = false;
+  mem.pon('clave', c); cola = mem.lee('cola-' + llano(c)) || [];
+  dibujar(true); sincronizar();
+}
+
+function permiso() {
+  if ($('#permiso')) return pintaEstado();
+  pon(`<h1>Buen día, ${esc(datos.nombre)}</h1>
+    <form id="permiso"><p>Antes de empezar, necesitamos su permiso.</p>
+    <p>Sus frases se usarán para hacer el traductor de nahua de Zaragoza y materiales para aprender la lengua en la página Tunatí Zaragoza.</p>
+    <p>Si un día cambia de opinión, avísele a quien le dio la clave.</p>
+    <label class="opcion"><input type="checkbox" id="doy"> Sí, doy permiso para que usen mis frases.</label>
+    <h2>¿Quiere que su nombre salga en los créditos?</h2>
+    <label class="opcion"><input type="radio" name="cred" value="1"> Sí, pongan mi nombre</label>
+    <label class="opcion"><input type="radio" name="cred" value="0"> No, prefiero que no salga</label>
+    <div id="cual" hidden><label for="nombre">Mi nombre, como debe salir</label><input type="text" id="nombre" value="${esc(datos.nombre)}" autocomplete="off"></div>
+    <p class="error" role="alert" hidden></p>
+    <button class="fuerte">Continuar</button></form><p id="estado" role="status"></p>`);
+  const f = $('#permiso');
+  f.onchange = () => { $('#cual').hidden = f.cred.value !== '1'; };
+  f.onsubmit = e => {
+    e.preventDefault();
+    const falta = !$('#doy').checked ? 'Para continuar, toque el cuadro donde da su permiso.' : !f.cred.value ? 'Díganos si quiere que salga su nombre.' : '';
+    const m = $('.error', f); m.textContent = falta; m.hidden = !falta;
+    if (falta) return;
+    $('.fuerte', f).disabled = true; f.removeAttribute('id'); datos = null;
+    cola.push({ t: 'permiso', creditos: f.cred.value === '1', nombre: $('#nombre').value }); guardaCola();
+    dibujar(true); sincronizar();
+  };
+}
+
+function inicio() {
+  const d = datos, t = d.traducir.length, r = d.revisar.length;
+  pon(`<h1>Buen día, ${esc(d.nombre)}</h1>
+    <div class="cuentas"><div><b>${d.mias}</b>${d.mias === 1 ? 'frase traducida' : 'frases traducidas'} por usted</div><div><b>${d.revise}</b>${d.revise === 1 ? 'frase revisada' : 'frases revisadas'} por usted</div></div>
+    ${t ? `<button class="fuerte" data-ir="traducir">${d.mias ? 'Seguir traduciendo' : 'Empezar a traducir'}</button>` : '<p>Por ahora no quedan frases por traducir. ¡Gracias!</p>'}
+    ${r ? `<button class="${t ? 'suave' : 'fuerte'}" data-ir="revisar">Revisar lo que escribieron otros (${d.porRevisar})</button>` : ''}
+    <p id="estado" role="status"></p>
+    ${d.mias ? '<button class="enlace" data-ir="mias">Ver y corregir mis frases</button><br>' : ''}
+    ${d.dejadas.length ? `<button class="enlace" data-ir="dejadas">Frases que dejé pasar (${d.dejadas.length})</button><br>` : ''}
+    <button class="enlace" id="salir">Salir, para que entre otra persona</button><p class="error" id="aviso" role="alert" hidden></p>`);
+  main.querySelectorAll('[data-ir]').forEach(b => b.onclick = () => ir(b.dataset.ir));
+  $('#salir').onclick = () => {
+    if (cola.length) { const a = $('#aviso'); a.hidden = false; a.textContent = 'Todavía hay respuestas sin mandar. Espere a que diga «Guardado» y salga después.'; return; }
+    clearTimeout(reintento); mem.pon('clave', null); datos = null; entrar();
+  };
+  pintaEstado();
+}
+
+const tarjeta = (e, nota) => `<div class="frase"><strong>${esc(e)}</strong>${nota ? `<span>${esc(nota)}</span>` : ''}</div>`;
+const cuadro = (id, rotulo) => `<label for="${id}">${rotulo}</label>
+  <textarea id="${id}" lang="nah" maxlength="500" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false"></textarea>
+  <div class="ayuda"><button type="button" class="salt"><b>'</b>Poner saltillo</button></div>
+  <details><summary>¿Cómo lo escribo?</summary><ul>
+    <li>Escríbalo como suena cuando usted lo dice. No se preocupe por la ortografía.</li>
+    <li>El saltillo ( ' ) es el corte de la voz, como al final de <b lang="nah">a'</b>, agua.</li>
+    <li>La <b>x</b> suena como cuando pedimos silencio: «shhh».</li>
+    <li>Si una palabra se dice en español, escríbala en español.</li></ul></details>`;
+function alistaCuadro(t, borrador) {
+  if (borrador) { t.value = mem.lee(borrador) ?? t.value; t.oninput = () => mem.pon(borrador, t.value || null); }
+  $('.salt').onclick = () => { t.focus(); t.setRangeText("'", t.selectionStart, t.selectionEnd, 'end'); t.dispatchEvent(new Event('input')); };
+}
+const vacio = (a, b) => { pon(`<h1>${a}</h1><p>${b}</p><p id="estado" role="status"></p><button class="fuerte">Volver al inicio</button>`); $('.fuerte').onclick = () => ir('inicio'); pintaEstado(); };
+
+function traducir() {
+  actual = actual || datos.traducir[0] || null;
+  if (!actual) return mandando || cola.length ? vacio('Un momento…', 'Buscando más frases.') : vacio('¡Terminó estas frases!', 'Muchas gracias. Vuelva otro día: puede haber frases nuevas o frases de otros por revisar.');
+  const [n, e, nota] = actual, ultima = traducir.ultima;
+  pon(`${tarjeta(e, nota)}<form>${cuadro('nahua', '¿Cómo se dice en nahua?')}<button class="fuerte">Guardar y seguir</button></form>
+    <button class="suave" id="nose">No sé, pasar a otra</button><p id="estado" role="status"></p>
+    ${ultima ? `<button class="enlace" id="ult">Corregir la anterior: «${esc(ultima.texto)}»</button>` : ''}`);
+  const t = $('#nahua'); alistaCuadro(t, 'b' + n);
+  const sigue = a => { mem.pon('b' + n, null); pintaEstado.hubo = true; actual = null; if (a.t === 'trad') datos.mias++; anota(a); dibujar(true); };
+  $('form').onsubmit = x => { x.preventDefault(); const texto = t.value.trim(); if (!texto) return t.focus(); traducir.ultima = { n, e, nota, texto }; sigue({ t: 'trad', n, texto }); };
+  $('#nose').onclick = () => { datos.dejadas.push(actual); sigue({ t: 'nose', n }); };
+  if (ultima) $('#ult').onclick = () => { editando = { ...ultima, regresa: 'traducir' }; ir('corregir'); };
+  pintaEstado();
+}
+
+function corregir() {
+  if (!editando) return ir('inicio');
+  const { n, e, nota, texto, regresa } = editando;
+  pon(`${tarjeta(e, nota)}<form>${cuadro('nahua', '¿Cómo se dice en nahua?')}<button class="fuerte">Guardar</button></form><button class="suave" id="no">Dejarla como estaba</button>`);
+  const t = $('#nahua'); t.value = texto; alistaCuadro(t);
+  $('#no').onclick = () => ir(regresa);
+  $('form').onsubmit = x => {
+    x.preventDefault(); const nuevo = t.value.trim(); if (!nuevo) return t.focus();
+    if (nuevo !== texto) {
+      if (traducir.ultima && traducir.ultima.n === n) traducir.ultima.texto = nuevo;
+      if (regresa === 'dejadas') datos.mias++;
+      const m = datos.lista && datos.lista.find(r => r[0] === n); if (m) { m[3] = nuevo; m[4] = 'Por revisar'; m[5] = ''; }
+      pintaEstado.hubo = true; anota({ t: 'trad', n, texto: nuevo });
+    }
+    editando = null; ir(regresa);
+  };
+  pintaEstado();
+}
+
+function revisar() {
+  actual = actual || datos.revisar[0] || null;
+  if (!actual) return mandando || cola.length ? vacio('Un momento…', 'Buscando más frases.') : vacio('No hay más por revisar', 'Muchas gracias. Cuando otros hablantes escriban más frases, aparecerán aquí.');
+  const [cod, e, nota, vio] = actual;
+  pon(`${tarjeta(e, nota)}<div class="dicho">Otro hablante lo dijo así:<strong lang="nah">${esc(vio)}</strong></div>
+    <h2>¿Está bien dicho en el nahua de Zaragoza?</h2>
+    <button class="fuerte" id="bien">Sí, está bien</button><button class="suave" id="otra">Yo lo digo de otra manera</button><button class="suave" id="nose">No estoy seguro, pasar a otra</button>
+    <form hidden>${cuadro('nahua', '¿Cómo lo dice usted?')}<button class="fuerte">Guardar y seguir</button><button type="button" class="suave" id="no">Regresar</button></form>
+    <p id="estado" role="status"></p>`);
+  const t = $('#nahua'), bs = [$('#bien'), $('#otra'), $('#nose')], abre = si => { bs.forEach(b => b.hidden = si); $('form').hidden = !si; $('h2').hidden = si; };
+  t.value = vio; alistaCuadro(t);
+  const sigue = (r, texto) => { pintaEstado.hubo = true; actual = null; if (r !== 'nose') datos.revise++; anota({ t: 'rev', cod, vio, r, texto }); dibujar(true); };
+  bs[0].onclick = () => sigue('bien'); bs[2].onclick = () => sigue('nose');
+  bs[1].onclick = () => { abre(true); t.focus(); }; $('#no').onclick = () => abre(false);
+  $('form').onsubmit = x => { x.preventDefault(); const s = t.value.trim(); if (!s) return t.focus(); sigue(s === vio ? 'bien' : 'otra', s); };
+  pintaEstado();
+}
+
+function mias() {
+  if (!mias.pedida) { mias.pedida = true; datos.lista = null; sincronizar(true); }
+  const l = datos.lista;
+  pon(`<h1>Mis frases</h1>${l ? `<ul class="lista">${l.map((r, i) => `<li>${esc(r[1])}<b lang="nah">${esc(r[3])}</b>${r[4] === 'Está bien' ? 'Otro hablante dijo que está bien.' : r[5] ? `<div class="otra">Otro hablante lo dice así:<b lang="nah">${esc(r[5])}</b></div>` : 'Falta que otro hablante la revise.'}<br><button class="enlace" data-i="${i}">Corregir</button></li>`).join('')}</ul>` : '<p>Buscando sus frases…</p>'}<p id="estado" role="status"></p>`);
+  main.querySelectorAll('[data-i]').forEach(b => b.onclick = () => { const r = l[b.dataset.i]; editando = { n: r[0], e: r[1], nota: r[2], texto: r[3], regresa: 'mias' }; ir('corregir'); });
+  pintaEstado();
+}
+addEventListener('hashchange', () => { if (vista() === 'inicio') mias.pedida = false; });
+
+function dejadas() {
+  const l = datos.dejadas;
+  pon(`<h1>Frases que dejé pasar</h1>${l.length ? `<p>Si ya se acordó de alguna, tóquela.</p>${l.map((r, i) => `<button class="suave" data-i="${i}">${esc(r[1])}</button>`).join('')}` : '<p>No queda ninguna.</p>'}<p id="estado" role="status"></p>`);
+  main.querySelectorAll('[data-i]').forEach(b => b.onclick = () => { const [n, e, nota] = l[b.dataset.i]; editando = { n, e, nota, texto: '', regresa: 'dejadas' }; ir('corregir'); });
+  pintaEstado();
+}
+
+/* ---------- De práctica: hace de hoja mientras no hay conexión ---------- */
+const P = { permiso: false, trad: [], revise: 0, nose: [],
+  frases: [[1, 'Buenos días.', 'A una persona'], [2, 'Tengo hambre.', ''], [3, 'Nosotros trabajamos.', ''], [4, 'El perro está ladrando.', 'Ahora mismo'], [5, 'Mi papá siembra maíz.', ''], [6, '¿Cuándo vas a sembrar?', ''], [7, 'Me gustan los tamales de elote.', ''], [8, 'Te voy a ayudar.', '']],
+  // Oraciones impresas en la Gramática moderna del nahua del sur de Veracruz (2000), páginas 44, 49 y 54
+  revisar: [['x1', 'Un perro chico', '', 'Se pelu payatzi'], ['x2', '¿Dónde duermes?', '', '¿Ga tiguchi?'], ['x3', 'Él camina rápido', '', 'Yeh imaní nehnemi']] };
+async function practica({ acciones }) {
+  await new Promise(r => setTimeout(r, 350));
+  for (const a of acciones) {
+    if (a.t === 'permiso') P.permiso = true;
+    if (a.t === 'nose') P.nose.push(a.n);
+    if (a.t === 'trad') { const f = P.frases.find(x => x[0] === a.n), m = P.trad.find(x => x[0] === a.n); if (m) m[3] = a.texto; else P.trad.unshift([a.n, f[1], f[2], a.texto, 'Por revisar', '']); P.nose = P.nose.filter(n => n !== a.n); }
+    if (a.t === 'rev') { P.revisar = P.revisar.filter(x => x[0] !== a.cod); if (a.r !== 'nose') P.revise++; }
+  }
+  const hecha = n => P.trad.some(x => x[0] === n), tr = P.frases.filter(x => !hecha(x[0]) && !P.nose.includes(x[0]));
+  return { ok: true, nombre: 'Juana', permiso: P.permiso, mias: P.trad.length, revise: P.revise, faltan: tr.length, porRevisar: P.revisar.length, traducir: tr, revisar: [...P.revisar], dejadas: P.frases.filter(x => P.nose.includes(x[0])), lista: P.trad.map(x => [...x]) };
+}
+
+/* ---------- Empezar ---------- */
+function arrancar() {
+  // El enlace personal trae la clave después de #; se quita de la barra al entrar
+  if (ES_CLAVE.test(location.hash)) { const c = location.hash.slice(1); history.replaceState(null, '', location.pathname + location.search); return abrir(c); }
+  const c = DIRECCION && mem.lee('clave');
+  c ? abrir(c) : entrar();
+}
+$('#prueba').hidden = !!DIRECCION;
+arrancar();
+}
+</script>
+</body>
+</html>
